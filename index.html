@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do you love me?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000000;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            font-family: 'Press Start 2P', monospace;
+        }
+        .wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .wrapper > * {
+            pointer-events: auto;
+        }
+        .pixel-window {
+            background-color: #000000;
+            border: 6px double #ffffff; 
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 12px 12px 0px #1a1a1a;
+            position: relative;
+        }
+
+        .window-bar {
+            border-bottom: 4px solid #ffffff;
+            padding: 10px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .window-dot {
+            width: 8px;
+            height: 8px;
+            border: 2px solid #ffffff;
+        }
+
+        .window-body {
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+            min-height: 220px;
+        }
+
+        .title-text {
+            color: #ffffff;
+            font-size: 13pt;
+            line-height: 1.6;
+            margin: 0 0 45px 0;
+            font-weight: normal;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: relative;
+            min-height: 60px;
+        }
+        .pixel-btn {
+            background: transparent;
+            color: #ffffff;
+            border: 4px outset #ffffff; 
+            padding: 12px 24px;
+            font-size: 11pt;
+            cursor: pointer;
+            font-family: 'Press Start 2P', monospace;
+            outline: none;
+            transition: transform 0.1s;
+        }
+
+        .pixel-btn:hover {
+            background: #ffffff;
+            color: #000000;
+            border: 4px inset #ffffff; 
+        }
+
+        #btnNo {
+            position: fixed;
+            z-index: 9999;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* ========== HALAMAN 2 ========== */
+        .neon-center-set {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            z-index: 6;
+            user-select: none;
+            pointer-events: none;
+            width: 90%;
+            max-width: 900px;
+        }
+        .neon-text {
+            color: #ffccff;
+            font-size: 22pt;
+            text-align: center;
+            text-shadow: 
+                0 0 5px #ffccff,
+                0 0 15px #ff3399,
+                0 0 30px #ff3399,
+                0 0 60px #ff3399;
+            animation: neonFlicker 3s infinite alternate;
+            pointer-events: auto;
+        }
+
+        @keyframes neonFlicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                opacity: 1;
+                text-shadow: 
+                    0 0 5px #ffccff,
+                    0 0 15px #ff3399,
+                    0 0 30px #ff3399,
+                    0 0 60px #ff3399;
+            }
+            20%, 24%, 55% {
+                opacity: 0.9;
+                text-shadow: 
+                    0 0 2px #ffccff,
+                    0 0 8px #ff3399,
+                    0 0 15px #ff3399;
+            }
+        }
+
+        /* ===== AREA FOTO ===== */
+        .photos-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            pointer-events: auto;
+        }
+
+        /* Frame Love Line Beranimasi */
+        .love-frame {
+            position: relative;
+            width: 200px;
+            height: 250px;
+            padding: 4px;
+            border-radius: 16px;
+            background: conic-gradient(from 0deg, #ff3399, #ffccff, #ff66b2, #ff3399);
+            animation: rotateBorder 3s linear infinite, photoFloat 4s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(255, 51, 153, 0.4), 0 0 40px rgba(255, 51, 153, 0.2);
+        }
+        .love-frame:nth-child(2) {
+            animation: rotateBorder 3s linear infinite, photoFloat 4s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes rotateBorder {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .love-frame-inner {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #ff3399;
+        }
+
+        .love-frame-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            animation: photoAppear 0.8s ease-out;
+        }
+
+        @keyframes photoAppear {
+            0% { opacity: 0; transform: scale(0.6) rotate(-5deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        /* Placeholder jika foto belum ada / gagal load */
+        .photo-fallback {
+            color: #ff3399;
+            font-size: 9px;
+            text-align: center;
+            line-height: 1.8;
+            padding: 10px;
+        }
+
+        /* Hati sudut frame */
+        .corner-heart {
+            position: absolute;
+            font-size: 18px;
+            color: #ffccff;
+            text-shadow: 0 0 8px #ff3399;
+            animation: heartBeat 1.2s infinite;
+            z-index: 10;
+        }
+        .corner-heart.tl { top: -8px; left: -6px; }
+        .corner-heart.tr { top: -8px; right: -6px; animation-delay: 0.3s; }
+        .corner-heart.bl { bottom: -8px; left: -6px; animation-delay: 0.6s; }
+        .corner-heart.br { bottom: -8px; right: -6px; animation-delay: 0.9s; }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.2); }
+        }
+
+        @keyframes photoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Aura Scene (Hati Pixel) */
+        .aura-scene {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: auto;
+        }
+        .aura-glow {
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,51,153,0.4) 0%, rgba(255,20,147,0.1) 40%, transparent 70%);
+            animation: auraPulse 2.5s ease-in-out infinite;
+            filter: blur(8px);
+        }
+        .aura-glow:nth-child(2) {
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(255,105,180,0.2) 0%, transparent 60%);
+            animation: auraPulse 3.5s ease-in-out infinite reverse;
+            filter: blur(15px);
+        }
+        @keyframes auraPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+        .pixel-heart-container {
+            position: relative;
+            z-index: 2;
+            animation: heartFloat 3s ease-in-out infinite;
+        }
+        @keyframes heartFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ffccff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ff3399, 0 0 16px #ff3399;
+            animation: sparkleOrbit linear infinite;
+        }
+        .sparkle:nth-child(4) { top: 20%; left: 20%; animation-duration: 4s; }
+        .sparkle:nth-child(5) { top: 80%; left: 30%; animation-duration: 5s; animation-delay: 1s; }
+        .sparkle:nth-child(6) { top: 30%; left: 80%; animation-duration: 6s; animation-delay: 2s; }
+        .sparkle:nth-child(7) { top: 70%; left: 70%; animation-duration: 4.5s; animation-delay: 0.5s; }
+        .sparkle:nth-child(8) { top: 50%; left: 10%; animation-duration: 5.5s; animation-delay: 1.5s; }
+        .sparkle:nth-child(9) { top: 10%; left: 60%; animation-duration: 7s; animation-delay: 3s; }
+        .sparkle:nth-child(10) { top: 85%; left: 85%; animation-duration: 4s; animation-delay: 2.5s; }
+        @keyframes sparkleOrbit {
+            0% { transform: rotate(0deg) translateX(50px) rotate(0deg) scale(1); opacity: 0.6; }
+            25% { transform: rotate(90deg) translateX(70px) rotate(-90deg) scale(1.4); opacity: 1; }
+            50% { transform: rotate(180deg) translateX(50px) rotate(-180deg) scale(1); opacity: 0.6; }
+            75% { transform: rotate(270deg) translateX(70px) rotate(-270deg) scale(1.4); opacity: 1; }
+            100% { transform: rotate(360deg) translateX(50px) rotate(-360deg) scale(1); opacity: 0.6; }
+        }
+        .tiny-star {
+            position: absolute;
+            color: #ffccff;
+            font-size: 10px;
+            animation: twinkle 2s ease-in-out infinite;
+            text-shadow: 0 0 6px #ff3399;
+        }
+        .tiny-star:nth-of-type(1) { top: 10%; left: 15%; animation-delay: 0s; }
+        .tiny-star:nth-of-type(2) { top: 20%; left: 85%; animation-delay: 0.7s; }
+        .tiny-star:nth-of-type(3) { top: 75%; left: 10%; animation-delay: 1.2s; }
+        .tiny-star:nth-of-type(4) { top: 85%; left: 75%; animation-delay: 1.8s; }
+        .tiny-star:nth-of-type(5) { top: 45%; left: 5%; animation-delay: 0.4s; }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Matrix */
+        .matrix-bg {
+            display: none; 
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0; 
+            transition: opacity 0.2s ease;
+        }
+        .matrix-column {
+            display: flex;
+            flex-direction: column;
+            white-space: nowrap;
+            font-size: 13px; 
+            line-height: 1.5;
+            color: rgba(255, 51, 153, 0.45);
+            user-select: none;
+        }
+        .matrix-move {
+            animation: scrollDown 10s linear infinite;
+        }
+        .matrix-column:nth-child(even) .matrix-move {
+            animation: scrollDown 7s linear infinite;
+        }
+        @keyframes scrollDown {
+            0% { transform: translateY(-50%); }
+            100% { transform: translateY(0%); }
+        }
+
+        @media (max-width: 600px) {
+            .photos-row { gap: 20px; }
+            .love-frame { width: 150px; height: 190px; }
+            .neon-text { font-size: 16pt; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HALAMAN 1 ===== -->
+    <div class="wrapper" id="viewInterface">
+        <div class="pixel-window" id="popupWindow">
+            <div class="window-bar">
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+            </div>
+            <div class="window-body">
+                <h1 class="title-text">Do you love me?</h1>
+                <div class="btn-container" id="btnContainer">
+                    <button class="pixel-btn" onclick="triggerYes()">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="pixel-btn" id="btnNo">No</button>
+
+    <!-- ===== HALAMAN 2 ===== -->
+    <div class="neon-center-set" id="neonSet" style="display: none;">
+        <div class="neon-text">LOVE ME</div>
+        
+        <!-- 2 FOTO -->
+        <div class="photos-row">
+            
+            <!-- FOTO 1 -->
+            <div class="love-frame">
+                <div class="love-frame-inner">
+                    <!-- 
+                        GANTI PATH FOTO DI BAWAH INI:
+                        - Bisa nama file saja jika se-folder:  src="foto1.jpg"
+                        - Bisa sub-folder:                    src="images/foto1.jpg"
+                        - Bisa URL online:                    src="https://example.com/foto.jpg"
+                    -->
+                    <img 
+                        src="img/1.jpeg" 
+                        alt="Love 1"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="photo-fallback" style="display:none;">
+                        ♥<br>foto1.jpg<br>not found
+                    </div>
+                </div>
+                <div class="corner-heart tl">♥</div>
+                <div class="corner-heart tr">♥</div>
+                <div class="corner-heart bl">♥</div>
+                <div class="corner-heart br">♥</div>
+            </div>
+
+            <!-- FOTO 2 -->
+            <div class="love-frame">
+                <div class="love-frame-inner">
+                    <!-- GANTI PATH FOTO KE-2 DI SINI -->
+                    <img 
+                        src="img/2.jpeg" 
+                        alt="Love 2"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="photo-fallback" style="display:none;">
+                        ♥<br>foto2.jpg<br>not found
+                    </div>
+                </div>
+                <div class="corner-heart tl">♥</div>
+                <div class="corner-heart tr">♥</div>
+                <div class="corner-heart bl">♥</div>
+                <div class="corner-heart br">♥</div>
+            </div>
+
+        </div>
+
+        <!-- Hati Pixel Ber-Aura -->
+        <div class="aura-scene">
+            <div class="aura-glow"></div>
+            <div class="aura-glow"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="tiny-star">✦</div>
+            <div class="tiny-star">✦</div>
+            <div class="tiny-star">✦</div>
+            <div class="tiny-star">✦</div>
+            <div class="tiny-star">✦</div>
+            <div class="pixel-heart-container">
+                <svg width="100" height="100" viewBox="0 0 24 24" fill="#ffccff" style="filter: drop-shadow(0 0 8px #ff3399) drop-shadow(0 0 20px #ff3399) drop-shadow(0 0 40px #ff3399);">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Matrix Background -->
+    <div class="matrix-bg" id="bgContainer"></div>
+
+    <script>
+        const bgContainer = document.getElementById('bgContainer');
+        const btnNo = document.getElementById('btnNo');
+
+        function buildMatrixBackground() {
+            bgContainer.innerHTML = '';
+            const charWidth = 95; 
+            const columnCount = Math.ceil(window.innerWidth / charWidth) + 1;
+            let textBlock = "";
+            for (let i = 0; i < 60; i++) {
+                textBlock += "LOVE ME<br>";
+            }
+            for (let i = 0; i < columnCount; i++) {
+                const col = document.createElement('div');
+                col.className = 'matrix-column';
+                const moveDiv = document.createElement('div');
+                moveDiv.className = 'matrix-move';
+                moveDiv.innerHTML = textBlock + textBlock;
+                col.style.opacity = (Math.random() * 0.5 + 0.3).toFixed(2);
+                moveDiv.style.animationDelay = (Math.random() * -10) + 's';
+                col.appendChild(moveDiv);
+                bgContainer.appendChild(col);
+            }
+        }
+
+        window.addEventListener('resize', buildMatrixBackground);
+
+        function dodgeButton() {
+            const btnWidth = btnNo.offsetWidth;
+            const btnHeight = btnNo.offsetHeight;
+            const maxX = window.innerWidth - btnWidth - 20;
+            const maxY = window.innerHeight - btnHeight - 20;
+            const randomX = Math.floor(Math.random() * maxX) + 10;
+            const randomY = Math.floor(Math.random() * maxY) + 10;
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+            btnNo.style.transform = 'translate(0, 0)';
+        }
+
+        btnNo.addEventListener('mouseover', dodgeButton);
+        btnNo.addEventListener('mouseenter', dodgeButton);
+        btnNo.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            dodgeButton();
+        });
+
+        function triggerYes() {
+            document.getElementById('viewInterface').style.display = 'none';
+            btnNo.style.display = 'none';
+            buildMatrixBackground();
+            bgContainer.style.display = 'flex';
+            setTimeout(() => bgContainer.style.opacity = '1', 10);
+            document.getElementById('neonSet').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
